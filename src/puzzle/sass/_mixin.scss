@@ -1,0 +1,14 @@
+@use 'variable' as var;
+
+@mixin colors($names, $color) {
+  border-style: solid;
+  border-color: var.$white;
+  box-sizing: border-box;
+
+  @each $colors in $names {
+    $index_key: index($names, $colors);
+    &.is-#{$colors} {
+      background-color: nth($color, $index_key);
+    }
+  }
+}
